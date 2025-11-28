@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag & Drop Course List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+    }
+
+    li {
+      padding: 12px;
+      margin-bottom: 8px;
+      background: white;
+      border: 1px solid #ccc;
+      cursor: grab;
+    }
+
+    li.dragging {
+      opacity: 0.5;
+    }
+
+    #updatedOrder {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Courses (Drag to Rearrange)</h2>
+<ul id="courseList">
+  <li draggable="true">Computer Networks</li>
+  <li draggable="true">Operating Systems</li>
+  <li draggable="true">Database Management Systems</li>
+  <li draggable="true">Data Structures</li>
+  <li draggable="true">Web Development</li>
+</ul>
+
+<div id="updatedOrder">Updated Order: Computer Networks, Operating Systems, Database Management Systems, Data Structures, Web Development</div>
+
+<script>
+  const list = document.getElementById('courseList');
+  let draggingEle;
+  let place
+
+  
